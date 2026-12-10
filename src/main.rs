@@ -2,9 +2,7 @@
 
 use eframe::egui;
 use windows_sys::Win32::Foundation::HWND;
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    SendMessageW, WM_SYSCOMMAND, SC_MONITORPOWER,
-};
+use windows_sys::Win32::UI::WindowsAndMessaging::{SendMessageW, SC_MONITORPOWER, WM_SYSCOMMAND};
 
 fn turn_monitor_off() {
     unsafe {
@@ -24,7 +22,7 @@ struct MonitorApp {
 impl Default for MonitorApp {
     fn default() -> Self {
         Self {
-            message: "Готов к работе".to_string(),
+            message: "Ready".to_string(),
         }
     }
 }
@@ -40,13 +38,13 @@ impl eframe::App for MonitorApp {
                     ui.add_space(18.0);
                     ui.vertical(|ui| {
                         ui.label(
-                            egui::RichText::new("MONITOR")
+                            egui::RichText::new("MOONROCK")
                                 .size(13.0)
                                 .strong()
                                 .color(egui::Color32::from_rgb(110, 170, 255)),
                         );
                         ui.label(
-                            egui::RichText::new("Управление экраном")
+                            egui::RichText::new("Screen control")
                                 .size(25.0)
                                 .strong()
                                 .color(egui::Color32::from_rgb(238, 242, 248)),
@@ -79,7 +77,7 @@ impl eframe::App for MonitorApp {
                         ui.add_space(14.0);
 
                         ui.label(
-                            egui::RichText::new("Выключить монитор")
+                            egui::RichText::new("Turn off the monitor")
                                 .size(21.0)
                                 .strong()
                                 .color(egui::Color32::WHITE),
@@ -89,8 +87,8 @@ impl eframe::App for MonitorApp {
 
                         ui.label(
                             egui::RichText::new(
-                                "Экран погаснет. Чтобы включить его снова, \
-                                 пошевелите мышью или нажмите любую клавишу.",
+                                "The screen will turn off. Move the mouse or press any key \
+                                 to turn it on again.",
                             )
                             .size(14.0)
                             .color(egui::Color32::from_rgb(155, 167, 185)),
@@ -99,7 +97,7 @@ impl eframe::App for MonitorApp {
                         ui.add_space(22.0);
 
                         let button = egui::Button::new(
-                            egui::RichText::new("⏻   Выключить экран")
+                            egui::RichText::new("⏻   Turn off screen")
                                 .size(17.0)
                                 .strong()
                                 .color(egui::Color32::WHITE),
@@ -110,17 +108,15 @@ impl eframe::App for MonitorApp {
 
                         if ui.add(button).clicked() {
                             turn_monitor_off();
-                            self.message = "Команда выключения отправлена".to_string();
+                            self.message = "Power-off command sent".to_string();
                         }
 
                         ui.add_space(12.0);
 
                         ui.label(
-                            egui::RichText::new(
-                                "Работает через стандартную команду Windows",
-                            )
-                            .size(12.0)
-                            .color(egui::Color32::from_rgb(110, 122, 140)),
+                            egui::RichText::new("Uses the standard Windows command")
+                                .size(12.0)
+                                .color(egui::Color32::from_rgb(110, 122, 140)),
                         );
                     });
 
@@ -129,7 +125,7 @@ impl eframe::App for MonitorApp {
                 ui.horizontal(|ui| {
                     ui.add_space(22.0);
                     ui.label(
-                        egui::RichText::new("MONITOR OFF  •  Windows")
+                        egui::RichText::new("MOONROCK  •  Windows")
                             .size(11.0)
                             .color(egui::Color32::from_rgb(100, 111, 128)),
                     );
@@ -139,11 +135,15 @@ impl eframe::App for MonitorApp {
 }
 
 fn main() -> eframe::Result<()> {
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/jirniy_smoke.png"))
+        .expect("embedded project icon must be a valid PNG");
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([480.0, 340.0])
             .with_min_inner_size([440.0, 320.0])
-            .with_resizable(false),
+            .with_resizable(false)
+            .with_icon(icon),
         ..Default::default()
     };
 
