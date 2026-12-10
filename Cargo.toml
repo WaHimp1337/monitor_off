@@ -1,0 +1,11 @@
+[package]
+name = "monitor_off"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.29.1"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging"
+] }
